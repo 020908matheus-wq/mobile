@@ -17,7 +17,10 @@ class _FadeIntroTextState extends State<FadeIntroText> {
     super.initState();
 
     Future.delayed(const Duration(milliseconds: 300), () {
-      setState(() => opacity = 1.0);
+      // Garante que o componente ainda existe na tela antes de atualizar o estado
+      if (mounted) {
+        setState(() => opacity = 1.0);
+      }
     });
   }
 
@@ -25,7 +28,7 @@ class _FadeIntroTextState extends State<FadeIntroText> {
   Widget build(BuildContext context) {
     return AnimatedOpacity(
       opacity: opacity,
-      duration: const Duration(seconds: 1),
+      duration: const Duration(seconds: 1), // Atende exatamente à duração solicitada
       curve: Curves.easeIn,
       child: Text(
         widget.text,

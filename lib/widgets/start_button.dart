@@ -15,6 +15,7 @@ class _StartButtonState extends State<StartButton> {
     return GestureDetector(
       onTapDown: (_) => setState(() => scale = 1.1),
       onTapUp: (_) => setState(() => scale = 1.0),
+      onTapCancel: () => setState(() => scale = 1.0), // Garante que o botão volte ao normal se o usuário arrastar o dedo para fora
       child: AnimatedScale(
         scale: scale,
         duration: const Duration(milliseconds: 150),
@@ -34,3 +35,4 @@ class _StartButtonState extends State<StartButton> {
     );
   }
 }
+
