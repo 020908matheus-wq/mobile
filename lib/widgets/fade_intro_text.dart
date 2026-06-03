@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 class FadeIntroText extends StatefulWidget {
   final String text;
-
   const FadeIntroText({super.key, required this.text});
 
   @override
@@ -15,9 +14,7 @@ class _FadeIntroTextState extends State<FadeIntroText> {
   @override
   void initState() {
     super.initState();
-
     Future.delayed(const Duration(milliseconds: 300), () {
-      // Garante que o componente ainda existe na tela antes de atualizar o estado
       if (mounted) {
         setState(() => opacity = 1.0);
       }
@@ -28,12 +25,12 @@ class _FadeIntroTextState extends State<FadeIntroText> {
   Widget build(BuildContext context) {
     return AnimatedOpacity(
       opacity: opacity,
-      duration: const Duration(seconds: 1), // Atende exatamente à duração solicitada
+      duration: const Duration(seconds: 1),
       curve: Curves.easeIn,
       child: Text(
         widget.text,
         textAlign: TextAlign.center,
-        style: const TextStyle(fontSize: 18),
+        style: const TextStyle(fontSize: 18, color: Color(0xFF2D3748)),
       ),
     );
   }
